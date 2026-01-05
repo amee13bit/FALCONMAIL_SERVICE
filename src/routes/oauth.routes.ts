@@ -4,7 +4,6 @@ import { encryptToken } from '../utils/encryption';
 import { pool } from '../config/database';
 
 const router = express.Router();
-const gmailService = new GmailService();
 
 router.get('/gmail/connect', async (req: Request, res: Response) => {
   try {
@@ -14,6 +13,7 @@ router.get('/gmail/connect', async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'userId is required' });
     }
 
+    const gmailService = new GmailService();
     const authUrl = gmailService.getAuthUrl(userId as string);
 
     res.json({ authUrl });
@@ -31,6 +31,7 @@ router.get('/gmail/callback', async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Invalid callback parameters' });
     }
 
+    const gmailService = new GmailService();
     const tokens = await gmailService.getTokens(code as string);
 
     gmailService.setCredentials(tokens.accessToken, tokens.refreshToken);
